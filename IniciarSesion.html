@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="img/logo.jpeg">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="css/Iniciarsesion.css">
+  <title>Iniciar Sesión - Fortniteshop</title>
+
+  <body>
+    <h1>Iniciar Sesión - Fortniteshop</h1>
+    <form id="loginForm">
+      <label for="usuario">Nombre de usuario:</label>
+      <input id="usuario" name="usuario" type="text" placeholder="Tu usuario" required />
+      <br>
+      <br>
+      <label for="email">Correo Electrónico:</label>
+      <input id="email" name="email" type="email" placeholder="tinchovaldes@gmail.com" required />
+      <br>
+      <br>
+      <label for="contraseña">Contraseña:</label>
+      <input id="contraseña" name="contraseña" type="password" placeholder="*****************" required />
+      <br>
+      <br>
+      <button type="submit">Ingresar</button>
+    </form>
+
+    <p>¿No tenés cuenta? <a href="Registro.html">Registrate acá</a></p>
+
+    <script>
+      document.getElementById("loginForm").addEventListener("submit", e => {
+        e.preventDefault();
+    
+        const user = document.getElementById("usuario").value;
+        const contraseña = document.getElementById("contraseña").value;
+    
+        const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+        const encontrado = usuarios.find(u => u.user === user && u.contraseña === contraseña);
+    
+        if (encontrado) {
+          localStorage.setItem("usuarioActivo", JSON.stringify(encontrado));
+          alert(`Bienvenido ${encontrado.user}!`);
+          window.location.href = "index.html";
+        } else {
+          alert("Usuario o contraseña incorrectos.");
+        }
+      });
+    </script>
+      
+      <script>
+        document.getElementById("loginForm").addEventListener("submit", e => {
+      e.preventDefault();
+
+      const user = document.getElementById("usuario").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const contraseña = document.getElementById("contraseña").value.trim();
+      const mensajeError = document.getElementById("mensajeError");
+
+      const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+      const encontrado = usuarios.find(u => 
+        u.user === user && 
+        u.email === email && 
+        u.contraseña === contraseña
+      );
+
+      if (encontrado) {
+        localStorage.setItem("usuarioActivo", JSON.stringify(encontrado));
+        alert(`Bienvenido ${encontrado.user}!`);
+        window.location.href = "index.html";
+      } else {
+        mensajeError.textContent = "Usuario, correo o contraseña incorrectos.";
+      }
+    });
+        </script>
+  </body>
+  </html>

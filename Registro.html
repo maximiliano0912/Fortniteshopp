@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="img/logo.jpeg">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro Fortniteshop</title>
+    <link rel="stylesheet" href="css/registro.css">
+</head>
+<body>
+    <h1>Fortnite nunca te pedira la contraseña</h1>
+    <form action="index.html">
+        <label>Nombre Completo:</label>
+        <input type="text" placeholder="Ingrese su nombre" required>
+        <br>
+        <br>
+        <label for="fortniteUser">Nombre de usuario en Fortnite:</label>
+        <input id="fortniteUser" name="fortniteUser" type="text" placeholder="Nombre de usuario" required>
+        <br>
+        <br>
+        <label for="nivel">Nivel en Fortnite:</label>
+        <input id="nivel" name="nivel" type="number" min="1" max="5000" placeholder="Ej: 50" required>
+        <br>
+        <br>
+        <label for="plataforma">Plataforma de juego:</label>
+        <select id="plataforma" name="plataforma" required>
+            <option value="" disabled selected>Seleccione una plataforma</option>
+            <option value="PC">PC</option>
+            <option value="PlayStation">PlayStation</option>
+            <option value="Xbox">Xbox</option>
+            <option value="Nintendo Switch">Nintendo Switch</option>
+            <option value="Móvil">Móvil</option>
+        </select>
+        <br>
+        <br>
+        <label for="email">Correo Electronico:</label>
+        <input id="email" name="email" type="email" placeholder="tinchovaldes@gmail.com" required>
+        <br>
+        <br>
+        <label for="Contraseña">Contraseña:</label>
+        <input id="contraseña" name="contraseña" type="password" placeholder="*****************" required>
+        <br>
+        <br>
+        <label>
+            <input type="checkbox" name="terminos" required>
+            Acepto los <a href="#">términos y condiciones</a>
+        </label>
+        <br>
+        <br>
+    </form>
+    <form id="registroForm">
+        <!-- campos del formulario -->
+        <button type="submit">Registrarse</button>
+      </form>
+      
+      <script>
+        document.getElementById("registroForm").addEventListener("submit", e => {
+          e.preventDefault();
+          
+          // Tomar los valores del formulario
+          const usuario = {
+            user: document.getElementById("fortniteUser").value,
+            email: document.getElementById("email").value,
+            contraseña: document.getElementById("contraseña").value
+          };
+      
+          // Traer lista de usuarios o crear una vacía
+          const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+      
+          // Verificar si el usuario ya existe
+          const existe = usuarios.some(u => u.user === usuario.user);
+          if (existe) {
+            alert("Ese nombre de usuario ya está registrado.");
+            return;
+          }
+      
+          // Guardar nuevo usuario
+          usuarios.push(usuario);
+          localStorage.setItem("usuarios", JSON.stringify(usuarios));
+      
+          alert("Cuenta creada con éxito. ¡Ahora podés iniciar sesión!");
+          window.location.href = "IniciarSesion.html";
+        });
+      </script>
+      
+    
+
+</body>
+</body> 
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link rel="icon" href="img/logo.jpeg">
+    <link rel="stylesheet" href="css/tienda.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    
+    <title>Fortniteshop</title>
+</head>
+
+<script>
+    const usuarioActivo = JSON.parse(localStorage.getItem("usuarioActivo"));
+    const infoUsuario = document.getElementById("usuario-info");
+    const btnLogin = document.querySelector('button[onclick*="IniciarSesion.html"]');
+  
+    if (usuarioActivo) {
+      infoUsuario.innerHTML = `<p>👋 Bienvenido, ${usuarioActivo.user}</p>`;
+      btnLogin.style.display = "none";
+    }
+</script>
+  
+
+<body>
+    <header>
+        <h1>Fortniteshop</h1>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#productos">Productos</a></li>
+                <li><a href="#contacto">Contactos</a></li>
+            </ul>
+        </nav>
+
+        <div class="carrito-container">
+            <span class="carrito-icono">🛒</span>
+            <span class="contador-carrito">0</span>
+          
+            <div class="menu-carrito">
+                <h3>Tu Carrito</h3>
+                <ul class="lista-carrito"></ul>
+                <p>Total: <span class="total-carrito">$0</span></p>
+                <button class="btn-pagar">💥 Pagar ahora 💥</button>
+              </div>
+              
+          </div>
+          <div id="usuario-info"></div>
+        <button id="btnLogin" class="btn-login" onclick="window.location.href='IniciarSesion.html'">IniciarSesion</button>
+
+    </header>
+    
+    <main>
+
+        <section id="inicio">
+            <h2>Bienvenidos a Fortniteshop</h2>
+            <p>La mejor tienda de skins, bailes y artículos de Fortnite. Cada día nuevas ofertas, objetos exclusivos y contenido que no vas a encontrar en ningún otro lugar.</p>
+            
+            <div class="info-extra">
+              <h3>🔥 Ofertas diarias</h3>
+              <p>Entrá todos los días para descubrir descuentos únicos en skins legendarias y cosméticos exclusivos.</p>
+          
+              <h3>💎 Métodos de pago</h3>
+              <p>Aceptamos pagos con tarjeta, PayPal y V-Bucks prepagados.</p>
+            </div>
+          </section>
+
+          <section id="novedades">
+            <h2>Novedades & Promociones</h2>
+            <div class="promos">
+              <article class="promo">
+                <img src="img/promo1.jpeg" alt="Promo Ghostface">
+                <p><strong>Ghostface</strong> - ¡Nueva skin de terror!</p>
+              </article>
+              <article class="promo">
+                <img src="img/promo2.jpeg" alt="Promo Galaxy">
+                <p><strong>Galaxy</strong> - ¡Edición limitada!</p>
+              </article>
+              <article class="promo">
+                <img src="img/promo3.jpeg" alt="Promo Spiderman">
+                <p><strong>Spiderman</strong> - ¡Solo esta semana!</p>
+              </article>
+
+              <button id="promo-next" class="promo-btn">▶</button>
+            </div>
+          </section>
+
+          <div class="filtros">
+            <label for="filtroRareza">Filtrar por rareza:</label>
+            <select id="filtroRareza">
+              <option value="todas">Todas</option>
+              <option value="Epica">Épica</option>
+              <option value="Rara">Rara</option>
+              <option value="Legendaria">Legendaria</option>
+            </select>
+          
+            <label for="buscarSkin">Buscar por nombre:</label>
+            <input type="text" id="buscarSkin" placeholder="Nombre de skin...">
+          </div>
+
+        <section class="productos">
+            <article class="Producto" data-rareza="Epica">
+                <img src="img/bananin.jpeg" alt="Skin Banana">
+                <h2>Bananin</h2>
+                <span class="nombreSkin" style="display:none;">Banana</span>
+                <p>Skin epica</p>
+                <p>$9500</p>
+                <a href="#" class="btn - btn-primary btn-agregar" data-id="1" data-nombre="Bananin"
+                data-precio="$9500" data-image="img/bananin.jpeg">Agregar al carrito</a>
+            </article> 
+            <article class="Producto" data-rareza="Rara">
+                <img src="img/futbolista.jpeg" alt="Skin Futbolista">
+                <h2>Futbolista</h2>
+                <span class="nombreSkin" style="display:none;">Futbolista</span>
+                <p>Skin rara</p>
+                <p>$7000</p>
+                <a href="#" class="btn - btn-primary btn-agregar" data-id="2" data-nombre="Futbolista"
+                 data-precio="$7000" data-image="img/futbolista.jpeg">Agregar al carrito</a>
+            </article> 
+            <article class="Producto" data-rareza="Epica">
+                <img src="img/Iconic.jpeg" alt="Skin de colaboracion con samsung">
+                <h2>Iconic</h2>
+                <span class="nombreSkin" style="display:none;">Iconic</span>
+                <p>Skin Epica</p>
+                <p>$9500</p>
+                <a href="#" class="btn - btn-primary btn-agregar" data-id="3" data-nombre="Iconic"
+                 data-precio="$9500" data-image="img/Iconic.jpeg">Agregar al carrito</a>
+            </article> 
+            <article class="Producto" data-rareza="Rara">
+                <img src="img/pescado.jpeg" alt="Skin de Pescado">
+                <h2>Pescado</h2>
+                <span class="nombreSkin" style="display:none;">Pescado</span>
+                <p>Skin Rara</p>
+                <p>$7000</p>
+                <a href="#" class="btn - btn-primary btn-agregar" data-id="4" data-nombre="Pescado"
+                 data-precio="$7000" data-image="img/pescado.jpeg">Agregar al carrito</a>
+            </article>
+            <article class="Producto" data-rareza="Epica">
+                <img src="img/pollo.jpeg" alt="Skin de pollo">
+                <h2>Pollo</h2>
+                <span class="nombreSkin" style="display:none;">Pollo</span>
+                <p>Skin epica</p>
+                <P>$9500</P>
+                <a href="#" class="btn - btn-primary btn-agregar" data-id="5" data-nombre="Pollo"
+                 data-precio="$9500" data-image="img/pollo.jpeg">Agregar al carrito</a>
+            </article>
+            <article class="Producto" data-rareza="Legendaria">
+                <img src="img/messi.jpeg" alt="Skin de el futbolista messi">
+                <h2>Messi</h2>
+                <span class="nombreSkin" style="display:none;">Messi</span>
+                <p>Skin legendaria</p>
+                <p>$10000</p>
+                <a href="#" class="btn - btn-primary btn-agregar" data-id="6" data-nombre="Messi"
+                 data-precio="$10000" data-image="img/messi.jpeg">Agregar al carrito</a>
+            </article>
+        </section>
+        
+       
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Fortniteshop</p>
+        <div class="footer-contacto">
+        <h2>Contacto</h2>
+        <p>Seguinos en nuestras redes sociales</p>
+        <div class="social-icons">
+            <a href="https://www.facebook.com/fortniteshop" target="_blank" rel="noopener">
+                <img src="img/facebook-icon.png" alt="Facebook" />
+            </a>
+            <a href="https://www.instagram.com/fortniteshop" target="_blank" rel="noopener">
+                <img src="img/instagram-icon.png" alt="Instagram" />
+            </a>
+            <a href="https://www.twitter.com/fortniteshop" target="_blank" rel="noopener">
+                <img src="img/twitter-icon.png" alt="Twitter" />
+            </a>          
+        </div>
+    </div>
+    </footer>
+    <script src="js/carrito.js"></script>
+    <div id="efecto-monedas"></div>
+    <div id="mensaje-exito">¡COMPRA EXITOSA!</div>
+
+    <script>
+        window.addEventListener("DOMContentLoaded", () => {
+          const nombreUsuario = localStorage.getItem("usuarioLogeado");
+          const btnLogin = document.getElementById("btnLogin");
+        
+          if (nombreUsuario && btnLogin) {
+    // Reemplazamos el botón por mensaje de bienvenida + botón salir
+    btnLogin.outerHTML = `
+      <div class="bienvenida-contenedor">
+        <span class="bienvenida">Bienvenido, ${nombreUsuario} 👋</span>
+        <button id="btnLogout" class="btn-login">Cerrar sesión</button>
+      </div>
+    `;
+
+    // Capturamos el botón de cerrar sesión
+    const btnLogout = document.getElementById("btnLogout");
+    btnLogout.addEventListener("click", () => {
+      localStorage.removeItem("usuarioLogeado"); // borra usuario logeado
+      location.reload(); // recarga la página y vuelve a mostrar botón Iniciar Sesión
+    });
+  }
+});
+        </script>
+
+<script>
+// Slider automático + botones de control
+document.addEventListener("DOMContentLoaded", () => {
+  const promos = document.querySelectorAll(".promos .promo");
+  const btnPrev = document.getElementById("promo-prev");
+  const btnNext = document.getElementById("promo-next");
+  let indiceActual = 0;
+
+  function mostrarPromo(indice) {
+    promos.forEach((promo, i) => {
+      promo.style.display = i === indice ? "block" : "none";
+    });
+  }
+
+  // Mostrar la primera promo
+  mostrarPromo(indiceActual);
+
+  // Automático cada 4s
+  let intervalo = setInterval(() => {
+    indiceActual = (indiceActual + 1) % promos.length;
+    mostrarPromo(indiceActual);
+  }, 4000);
+
+  // Botón siguiente
+  btnNext.addEventListener("click", () => {
+    indiceActual = (indiceActual + 1) % promos.length;
+    mostrarPromo(indiceActual);
+    resetIntervalo();
+  });
+
+  // Botón anterior
+  btnPrev.addEventListener("click", () => {
+    indiceActual = (indiceActual - 1 + promos.length) % promos.length;
+    mostrarPromo(indiceActual);
+    resetIntervalo();
+  });
+
+  // Reinicia el intervalo para que no choque con el clic del usuario
+  function resetIntervalo() {
+    clearInterval(intervalo);
+    intervalo = setInterval(() => {
+      indiceActual = (indiceActual + 1) % promos.length;
+      mostrarPromo(indiceActual);
+    }, 4000);
+  }
+});
+</script>
+</body>
+</html>
